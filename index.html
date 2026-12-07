@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Merry Christmas</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background:
+        linear-gradient(rgba(5, 25, 18, 0.55), rgba(6, 20, 15, 0.65)),
+        url('ngoc.jpg') center / cover no-repeat fixed;
+    color: #fff5d5;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1 {
+    color: #ffdf8b;
+    font-size: clamp(30px, 6vw, 48px);
+    text-shadow: 0 0 20px gold;
+    margin: 25px 10px 5px;
+}
+
+.subtitle {
+    color: #f8e4b1;
+    margin: 10px;
+    font-style: italic;
+}
+
+.music {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.music button {
+    background: #d6aa53;
+    color: #321c0b;
+    border-radius: 25px;
+    padding: 10px 15px;
+}
+
+.tree-area {
+    width: min(96vw, 520px);
+    height: min(135vw, 760px);
+    max-height: 760px;
+    margin: 15px auto 20px;
+    position: relative;
+}
+
+.tree {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(255, 223, 139, 0.35));
+}
+
+.pin {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #b42c30;
+    color: white;
+    font-size: 19px;
+    box-shadow: 0 0 12px gold;
+    animation: swing 2s infinite alternate;
+    z-index: 2;
+}
+
+.pin:hover {
+    transform: scale(1.3);
+}
+
+@keyframes swing {
+    from { rotate: -10deg; }
+    to { rotate: 10deg; }
+}
+
+.create {
+    background: linear-gradient(135deg, #ffe39a, #c18a36);
+    color: #482b0d;
+    padding: 15px 28px;
+    font-size: 17px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 0 20px #e5bb65;
+    margin: 10px;
+}
+
+.create:hover {
+    transform: scale(1.05);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 30;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show { display: flex; }
+
+.content {
+    background: #fff2d8;
+    color: #53331d;
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+    border-radius: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.content h2 { color: #a52b2b; }
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: none;
+    font-size: 26px;
+    color: #a52b2b;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 14px;
+    border: 1px solid #d5b88b;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+}
+
+.send {
+    width: 100%;
+    padding: 14px;
+    background: #a52b2b;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.preview {
+    max-width: 100%;
+    max-height: 160px;
+    display: none;
+    margin: 10px auto;
+}
+
+.letter-image {
+    max-width: 100%;
+    max-height: 250px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 10px;
+}
+
+.letter-message {
+    white-space: pre-wrap;
+    text-align: left;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(110vh) translateX(50px);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 30px 10px;
+    color: #e8c98e;
+}
+
+@media(max-width: 500px) {
+    .tree-area {
+        height: 135vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="music">
+    <button onclick="toggleMusic()" id="musicBtn">🎵 Bật nhạc</button>
+    <audio id="music" loop src="christmas.mp3"></audio>
+</div>
+
+<h1>🎄 Merry Christmas 🎄</h1>
+<p class="subtitle">
+    Chào mừng bạn đến với khu vườn điều ước Giáng Sinh ❤️
+</p>
+
+<div class="tree-area" id="treeArea">
+    <img src="tree.png" class="tree" alt="Cây thông Noel">
+</div>
+
+<button class="create" onclick="openForm()">
+    💌 Viết thư lên cây thông
+</button>
+
+<p class="subtitle">
+    Hãy gửi những lời chúc yêu thương đến mọi người nhé!
+</p>
+
+<footer>✨ Made with love | Merry Christmas 2026 ✨</footer>
+
+<!-- FORM VIẾT THƯ -->
+<div class="modal" id="formModal">
+    <div class="content">
+        <button class="close" onclick="closeForm()">×</button>
+
+        <h2>💌 Lá thư Giáng Sinh</h2>
+
+        <form id="letterForm">
+            <label>Tên người gửi</label>
+            <input id="sender" required maxlength="60"
+                   placeholder="Nhập tên của bạn">
+
+            <label>Gửi đến</label>
+            <input id="receiver" maxlength="60"
+                   placeholder="Tên người nhận">
+
+            <label>Tiêu đề</label>
+            <input id="title" required maxlength="100"
+                   placeholder="Lời chúc Giáng Sinh">
+
+            <label>Nội dung lời chúc</label>
+            <textarea id="message" required maxlength="2000"
+                      placeholder="Viết lời chúc của bạn..."></textarea>
+
+            <label>📷 Thêm ảnh kỷ niệm</label>
+            <input type="file" id="photo"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <img id="preview" class="preview" alt="Ảnh xem trước">
+
+            <button class="send" type="submit">
+                🎄 Gửi thư lên cây thông
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ĐỌC THƯ -->
+<div class="modal" id="readModal">
+    <div class="content">
+        <button class="close" onclick="closeRead()">×</button>
+        <h2>💌 Thư Giáng Sinh</h2>
+        <div id="letterContent"></div>
+    </div>
+</div>
+
+<script>
+const treeArea = document.getElementById('treeArea');
+const music = document.getElementById('music');
+
+let letters = JSON.parse(
+    localStorage.getItem('christmasLetters') || '[]'
+);
+
+// Nhạc
+async function toggleMusic() {
+    const btn = document.getElementById('musicBtn');
+
+    if (music.paused) {
+        try {
+            await music.play();
+            btn.textContent = '🔇 Tắt nhạc';
+        } catch {
+            alert('Không tìm thấy file nhạc christmas.mp3!');
+        }
+    } else {
+        music.pause();
+        btn.textContent = '🎵 Bật nhạc';
+    }
+}
+
+// Tuyết rơi
+function createSnow() {
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.textContent = '❄';
+
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (10 + Math.random() * 15) + 'px';
+
+    const duration = 5 + Math.random() * 5;
+    snow.style.animationDuration = duration + 's';
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), duration * 1000);
+}
+
+setInterval(createSnow, 150);
+
+// Modal
+function openForm() {
+    document.getElementById('formModal').classList.add('show');
+}
+
+function closeForm() {
+    document.getElementById('formModal').classList.remove('show');
+}
+
+function closeRead() {
+    document.getElementById('readModal').classList.remove('show');
+}
+
+// Xem trước ảnh
+document.getElementById('photo').addEventListener('change', function() {
+    const preview = document.getElementById('preview');
+    const file = this.files[0];
+
+    if (!file) {
+        preview.style.display = 'none';
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert('Ảnh tối đa 2MB nhé!');
+        this.value = '';
+        preview.style.display = 'none';
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+});
+
+// Gửi thư
+document.getElementById('letterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const file = document.getElementById('photo').files[0];
+
+    const saveLetter = (photoData) => {
+        const letter = {
+            id: Date.now(),
+            sender: document.getElementById('sender').value.trim(),
+            receiver: document.getElementById('receiver').value.trim(),
+            title: document.getElementById('title').value.trim(),
+            message: document.getElementById('message').value.trim(),
+            photo: photoData,
+            x: 20 + Math.random() * 60,
+            y: 25 + Math.random() * 55
+        };
+
+        letters.push(letter);
+
+        try {
+            localStorage.setItem(
+                'christmasLetters',
+                JSON.stringify(letters)
+            );
+        } catch {
+            letters.pop();
+            alert('Bộ nhớ trình duyệt đã đầy. Hãy thử ảnh nhỏ hơn!');
+            return;
+        }
+
+        renderLetters();
+        this.reset();
+        document.getElementById('preview').style.display = 'none';
+        closeForm();
+
+        alert('🎄 Lá thư đã được treo lên cây thông!');
+    };
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveLetter(reader.result);
+        reader.onerror = () => alert('Không đọc được ảnh!');
+        reader.readAsDataURL(file);
+    } else {
+        saveLetter(null);
+    }
+});
+
+// Hiển thị thư trên cây
+function renderLetters() {
+    treeArea.querySelectorAll('.pin').forEach(el => el.remove());
+
+    letters.forEach(letter => {
+        const pin = document.createElement('button');
+        pin.className = 'pin';
+        pin.textContent = '💌';
+
+        pin.style.left = letter.x + '%';
+        pin.style.top = letter.y + '%';
+
+        pin.title = letter.title;
+        pin.onclick = () => readLetter(letter.id);
+
+        treeArea.appendChild(pin);
+    });
+}
+
+// Đọc thư
+function readLetter(id) {
+    const letter = letters.find(l => l.id === id);
+    if (!letter) return;
+
+    const content = document.getElementById('letterContent');
+    content.replaceChildren();
+
+    function addText(tag, value) {
+        const el = document.createElement(tag);
+        el.textContent = value;
+        content.appendChild(el);
+        return el;
+    }
+
+    addText('h3', letter.title);
+    addText('p', '💌 Gửi đến: ' + (letter.receiver || 'Mọi người'));
+    addText('p', '❤️ Người gửi: ' + letter.sender);
+
+    const message = addText('p', letter.message);
+    message.className = 'letter-message';
+
+    if (letter.photo) {
+        const img = document.createElement('img');
+        img.src = letter.photo;
+        img.className = 'letter-image';
+        content.appendChild(img);
+    }
+
+    document.getElementById('readModal').classList.add('show');
+}
+
+// Khởi tạo thư đã lưu
+renderLetters();
+
+// Đóng cửa sổ khi nhấn bên ngoài
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', e => {
+        if (e.target === modal) {
+            modal.classList.remove('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
